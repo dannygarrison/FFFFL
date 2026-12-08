@@ -401,17 +401,39 @@
     display:block; width:100%; height:auto; border-radius:8px;
     margin:14px 0 4px; border:1px solid var(--line);
   }
-  .post-body{white-space:pre-wrap; font-size:15px; max-height:110px; overflow:hidden; position:relative;}
-  /* "## 1. Whit" in a post body becomes a styled entry header. */
+  /* Body is block-rendered now (stat grids + blurb paragraphs), so no pre-wrap. */
+  .post-body{font-size:15px; max-height:110px; overflow:hidden; position:relative;}
+  /* "Result: W vs. Jess" pairs, label left, value right, tight rows. */
+  .post-stats{
+    display:grid; grid-template-columns:auto 1fr; gap:1px 12px;
+    font-size:13px; margin:0 0 9px;
+  }
+  .post-stats .stat-k{color:var(--muted); letter-spacing:0.3px; white-space:nowrap;}
+  .post-stats .stat-v{color:var(--text);}
+  /* Manager commentary — larger and looser than the stat lines it follows. */
+  .post-blurb{margin:0 0 14px; font-size:15px; line-height:1.6; color:var(--text);}
+  .post-stats + .post-blurb{margin-top:2px;}
+  /* "## 1. Jared" in a post body becomes a styled entry header. */
   .post-h{
-    white-space:normal; display:flex; flex-direction:column; align-items:flex-start; gap:5px;
-    margin:18px 0 6px; padding-top:12px; border-top:1px solid var(--line);
+    white-space:normal; display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+    margin:26px 0 2px; padding-top:16px; border-top:1px solid var(--line);
   }
   .post-h:first-child{margin-top:0; padding-top:0; border-top:none;}
-  .post-h-top{display:flex; align-items:baseline; gap:11px;}
+  .post-h-top{display:flex; align-items:baseline; gap:11px; flex-wrap:wrap; row-gap:2px;}
   .post-h-rank{font-family:'Press Start 2P'; font-size:12px; color:var(--blue); flex:0 0 auto;}
   .post-h-name{font-family:'Archivo Black', sans-serif; font-weight:400; font-size:22px; color:var(--text); line-height:1.1;}
+  /* Team name sits beside the manager at roughly half the size. Scales down on
+     narrow screens so the longest names still clear one line. */
+  .post-h-team{
+    font-size:clamp(11px, 3.4vw, 14px); color:var(--muted);
+    letter-spacing:0.2px; line-height:1.1; margin-left:-3px; min-width:0;
+  }
   .post-h-meta{font-size:12px; color:var(--muted); letter-spacing:0.3px;}
+  /* Power-rankings movement. Brighter than the colorway greens/reds so the arrows
+     carry at a glance on the near-black page background. */
+  .post-h-meta .mv{font-size:18px; font-weight:700; letter-spacing:0; line-height:0.9; vertical-align:-2px;}
+  .post-h-meta .mv.up{color:#4ADE80;}
+  .post-h-meta .mv.down{color:#FF5A5A;}
 
   /* Roster graphics inside a post body. Authors write [roster]QB: Name[/roster] in
      posts.json; the renderer turns each line into a row of position-colored pills. */
@@ -1223,20 +1245,20 @@ function podiumRowHTML(row){
 // Full season standings (W-L-T, PF, PA), keyed by year, in final-standings order
 const seasonStandings = {
   2026: [
-    {team:"Illegal Motion", record:"5-1-0", pf:640.14, pa:498.34},
-    {team:"Rox City B***ch", record:"5-1-0", pf:630.60, pa:482.16},
-    {team:"Athletic Supporters", record:"4-2-0", pf:661.76, pa:557.92},
-    {team:"Old Bay Buccaneers", record:"4-2-0", pf:612.58, pa:582.72},
-    {team:"Live, laugh, love football", record:"3-3-0", pf:633.32, pa:604.74},
-    {team:"Team QCC", record:"3-3-0", pf:601.12, pa:631.60},
-    {team:"TD Hounds", record:"3-3-0", pf:590.96, pa:529.32},
-    {team:"The Boo Crew", record:"3-3-0", pf:563.72, pa:595.90},
-    {team:"Teardrops on my Lamar", record:"3-3-0", pf:550.46, pa:586.78},
-    {team:"The 300 lb'ers", record:"3-3-0", pf:535.70, pa:584.66},
-    {team:"Saquonda foreva", record:"2-4-0", pf:519.36, pa:624.98},
-    {team:"Sacramento Sneakerheads", record:"2-4-0", pf:486.28, pa:534.36},
-    {team:"Fily Special", record:"2-4-0", pf:399.70, pa:502.06},
-    {team:"JK boys", record:"0-6-0", pf:438.08, pa:548.24},
+    {team:"Athletic Supporters", record:"10-3-0", pf:1388.10, pa:1180.54},
+    {team:"Rox City B***ch", record:"10-3-0", pf:1377.58, pa:1064.14},
+    {team:"Illegal Motion", record:"8-5-0", pf:1375.78, pa:1117.78},
+    {team:"Team QCC", record:"8-5-0", pf:1334.08, pa:1248.16},
+    {team:"TD Hounds", record:"7-6-0", pf:1267.42, pa:1203.76},
+    {team:"Teardrops on my Lamar", record:"7-6-0", pf:1172.56, pa:1218.56},
+    {team:"The Boo Crew", record:"7-6-0", pf:1169.92, pa:1201.10},
+    {team:"Old Bay Buccaneers", record:"7-6-0", pf:1163.36, pa:1167.18},
+    {team:"Live, laugh, love football", record:"6-7-0", pf:1300.98, pa:1262.38},
+    {team:"Saquonda foreva", record:"6-7-0", pf:1232.52, pa:1329.46},
+    {team:"The 300 lb'ers", record:"6-7-0", pf:1132.44, pa:1233.50},
+    {team:"Fily Special", record:"4-9-0", pf:943.06, pa:1145.68},
+    {team:"Sacramento Sneakerheads", record:"3-10-0", pf:1001.06, pa:1259.62},
+    {team:"JK boys", record:"2-11-0", pf:921.26, pa:1148.26},
   ],
   2025: [
     {team:"Fily Special", record:"9-5-0", pf:1283.18, pa:1220.20},
@@ -1594,48 +1616,97 @@ const rivalryGames = [
 // Regular-season head-to-head: { year, week, a, scoreA, b, scoreB } with a/b as
 // manager keys. Empty until the weekly results are loaded.
 const regularSeasonMeetings = [
-  { year:2026, week:6, a:"Andrew", scoreA:139.60, b:"Team QCC", scoreB:73.72 },
-  { year:2026, week:6, a:"Jared", scoreA:105.96, b:"Mark", scoreB:25.00 },
-  { year:2026, week:6, a:"Liz", scoreA:101.74, b:"Jess", scoreB:72.88 },
-  { year:2026, week:6, a:"Jon", scoreA:55.46, b:"Ryan", scoreB:100.76 },
-  { year:2026, week:6, a:"Jake", scoreA:71.00, b:"Tricia & Jeff", scoreB:73.98 },
-  { year:2026, week:6, a:"Danny", scoreA:93.84, b:"Ken & Larry", scoreB:109.30 },
-  { year:2026, week:6, a:"Kevin", scoreA:84.64, b:"Darren", scoreB:95.20 },
-  { year:2026, week:5, a:"Mark", scoreA:79.30, b:"Andrew", scoreB:101.50 },
-  { year:2026, week:5, a:"Jess", scoreA:134.76, b:"Team QCC", scoreB:112.84 },
-  { year:2026, week:5, a:"Ryan", scoreA:100.04, b:"Jared", scoreB:94.26 },
-  { year:2026, week:5, a:"Tricia & Jeff", scoreA:82.22, b:"Liz", scoreB:91.64 },
-  { year:2026, week:5, a:"Ken & Larry", scoreA:123.10, b:"Jon", scoreB:82.14 },
-  { year:2026, week:5, a:"Darren", scoreA:101.86, b:"Jake", scoreB:54.92 },
-  { year:2026, week:5, a:"Kevin", scoreA:78.96, b:"Danny", scoreB:136.18 },
-  { year:2026, week:4, a:"Andrew", scoreA:102.52, b:"Jess", scoreB:77.80 },
-  { year:2026, week:4, a:"Mark", scoreA:90.58, b:"Ryan", scoreB:109.58 },
-  { year:2026, week:4, a:"Team QCC", scoreA:112.10, b:"Tricia & Jeff", scoreB:115.88 },
-  { year:2026, week:4, a:"Jared", scoreA:98.02, b:"Ken & Larry", scoreB:91.32 },
-  { year:2026, week:4, a:"Liz", scoreA:114.08, b:"Darren", scoreB:136.66 },
-  { year:2026, week:4, a:"Jon", scoreA:87.28, b:"Kevin", scoreB:100.08 },
-  { year:2026, week:4, a:"Jake", scoreA:71.26, b:"Danny", scoreB:81.76 },
-  { year:2026, week:3, a:"Ryan", scoreA:65.48, b:"Andrew", scoreB:106.58 },
-  { year:2026, week:3, a:"Tricia & Jeff", scoreA:75.70, b:"Jess", scoreB:120.14 },
-  { year:2026, week:3, a:"Ken & Larry", scoreA:105.66, b:"Mark", scoreB:115.14 },
-  { year:2026, week:3, a:"Darren", scoreA:69.66, b:"Team QCC", scoreB:105.70 },
-  { year:2026, week:3, a:"Kevin", scoreA:107.18, b:"Jared", scoreB:110.68 },
-  { year:2026, week:3, a:"Danny", scoreA:111.64, b:"Liz", scoreB:53.08 },
-  { year:2026, week:3, a:"Jake", scoreA:66.84, b:"Jon", scoreB:66.62 },
-  { year:2026, week:2, a:"Andrew", scoreA:107.88, b:"Tricia & Jeff", scoreB:94.98 },
-  { year:2026, week:2, a:"Ryan", scoreA:86.72, b:"Ken & Larry", scoreB:125.32 },
-  { year:2026, week:2, a:"Jess", scoreA:115.68, b:"Darren", scoreB:125.18 },
-  { year:2026, week:2, a:"Mark", scoreA:94.50, b:"Kevin", scoreB:24.80 },
-  { year:2026, week:2, a:"Team QCC", scoreA:104.66, b:"Danny", scoreB:80.78 },
-  { year:2026, week:2, a:"Jared", scoreA:96.08, b:"Jake", scoreB:48.82 },
-  { year:2026, week:2, a:"Liz", scoreA:65.36, b:"Jon", scoreB:55.66 },
-  { year:2026, week:1, a:"Ken & Larry", scoreA:107.06, b:"Andrew", scoreB:82.06 },
-  { year:2026, week:1, a:"Darren", scoreA:84.02, b:"Tricia & Jeff", scoreB:107.70 },
-  { year:2026, week:1, a:"Kevin", scoreA:123.70, b:"Ryan", scoreB:101.14 },
-  { year:2026, week:1, a:"Danny", scoreA:86.76, b:"Jess", scoreB:112.06 },
-  { year:2026, week:1, a:"Jake", scoreA:86.86, b:"Mark", scoreB:81.76 },
-  { year:2026, week:1, a:"Jon", scoreA:90.92, b:"Team QCC", scoreB:92.10 },
-  { year:2026, week:1, a:"Liz", scoreA:109.80, b:"Jared", scoreB:125.60 },
+  { year:2026, week:13, a:"Andrew", scoreA:89.24, b:"Darren", scoreB:63.80 },
+  { year:2026, week:13, a:"Ken & Larry", scoreA:115.08, b:"Kevin", scoreB:84.96 },
+  { year:2026, week:13, a:"Tricia & Jeff", scoreA:100.80, b:"Danny", scoreB:95.38 },
+  { year:2026, week:13, a:"Ryan", scoreA:65.82, b:"Jake", scoreB:85.76 },
+  { year:2026, week:13, a:"Jess", scoreA:87.30, b:"Jon", scoreB:75.52 },
+  { year:2026, week:13, a:"Mark", scoreA:71.16, b:"Liz", scoreB:99.96 },
+  { year:2026, week:13, a:"Team QCC", scoreA:60.22, b:"Jared", scoreB:118.32 },
+  { year:2026, week:12, a:"Kevin", scoreA:118.76, b:"Andrew", scoreB:118.04 },
+  { year:2026, week:12, a:"Danny", scoreA:57.72, b:"Darren", scoreB:119.52 },
+  { year:2026, week:12, a:"Jake", scoreA:102.80, b:"Ken & Larry", scoreB:111.44 },
+  { year:2026, week:12, a:"Jon", scoreA:80.32, b:"Tricia & Jeff", scoreB:71.20 },
+  { year:2026, week:12, a:"Liz", scoreA:81.32, b:"Ryan", scoreB:82.34 },
+  { year:2026, week:12, a:"Jared", scoreA:121.30, b:"Jess", scoreB:100.56 },
+  { year:2026, week:12, a:"Team QCC", scoreA:160.84, b:"Mark", scoreB:54.42 },
+  { year:2026, week:11, a:"Andrew", scoreA:89.20, b:"Danny", scoreB:98.86 },
+  { year:2026, week:11, a:"Kevin", scoreA:93.52, b:"Jake", scoreB:65.54 },
+  { year:2026, week:11, a:"Darren", scoreA:77.08, b:"Jon", scoreB:46.16 },
+  { year:2026, week:11, a:"Ken & Larry", scoreA:99.16, b:"Liz", scoreB:79.24 },
+  { year:2026, week:11, a:"Tricia & Jeff", scoreA:97.34, b:"Jared", scoreB:82.40 },
+  { year:2026, week:11, a:"Ryan", scoreA:91.86, b:"Team QCC", scoreB:109.80 },
+  { year:2026, week:11, a:"Jess", scoreA:102.56, b:"Mark", scoreB:45.28 },
+  { year:2026, week:10, a:"Jake", scoreA:66.70, b:"Andrew", scoreB:141.36 },
+  { year:2026, week:10, a:"Jon", scoreA:94.82, b:"Danny", scoreB:91.90 },
+  { year:2026, week:10, a:"Liz", scoreA:73.78, b:"Kevin", scoreB:104.36 },
+  { year:2026, week:10, a:"Jared", scoreA:152.96, b:"Darren", scoreB:61.72 },
+  { year:2026, week:10, a:"Team QCC", scoreA:114.72, b:"Ken & Larry", scoreB:95.64 },
+  { year:2026, week:10, a:"Mark", scoreA:81.42, b:"Tricia & Jeff", scoreB:81.76 },
+  { year:2026, week:10, a:"Jess", scoreA:101.22, b:"Ryan", scoreB:121.54 },
+  { year:2026, week:9, a:"Andrew", scoreA:114.44, b:"Jon", scoreB:50.90 },
+  { year:2026, week:9, a:"Jake", scoreA:68.86, b:"Liz", scoreB:82.28 },
+  { year:2026, week:9, a:"Danny", scoreA:125.42, b:"Jared", scoreB:89.98 },
+  { year:2026, week:9, a:"Kevin", scoreA:99.48, b:"Team QCC", scoreB:83.00 },
+  { year:2026, week:9, a:"Darren", scoreA:64.96, b:"Mark", scoreB:57.10 },
+  { year:2026, week:9, a:"Ken & Larry", scoreA:117.36, b:"Jess", scoreB:81.68 },
+  { year:2026, week:9, a:"Tricia & Jeff", scoreA:77.52, b:"Ryan", scoreB:91.24 },
+  { year:2026, week:8, a:"Liz", scoreA:105.60, b:"Andrew", scoreB:101.78 },
+  { year:2026, week:8, a:"Jared", scoreA:67.20, b:"Jon", scoreB:55.14 },
+  { year:2026, week:8, a:"Team QCC", scoreA:83.20, b:"Jake", scoreB:82.28 },
+  { year:2026, week:8, a:"Mark", scoreA:114.50, b:"Danny", scoreB:134.86 },
+  { year:2026, week:8, a:"Jess", scoreA:128.34, b:"Kevin", scoreB:105.22 },
+  { year:2026, week:8, a:"Ryan", scoreA:87.78, b:"Darren", scoreB:77.26 },
+  { year:2026, week:8, a:"Tricia & Jeff", scoreA:72.78, b:"Ken & Larry", scoreB:94.16 },
+  { year:2026, week:7, a:"Andrew", scoreA:81.58, b:"Jared", scoreB:114.82 },
+  { year:2026, week:7, a:"Liz", scoreA:74.56, b:"Team QCC", scoreB:121.18 },
+  { year:2026, week:7, a:"Jon", scoreA:80.32, b:"Mark", scoreB:90.90 },
+  { year:2026, week:7, a:"Jake", scoreA:71.42, b:"Jess", scoreB:66.00 },
+  { year:2026, week:7, a:"Danny", scoreA:72.32, b:"Ryan", scoreB:65.62 },
+  { year:2026, week:7, a:"Kevin", scoreA:106.86, b:"Tricia & Jeff", scoreB:120.70 },
+  { year:2026, week:7, a:"Darren", scoreA:86.44, b:"Ken & Larry", scoreB:93.50 },
+  { year:2026, week:6, a:"Team QCC", scoreA:73.72, b:"Andrew", scoreB:139.60 },
+  { year:2026, week:6, a:"Mark", scoreA:25.00, b:"Jared", scoreB:105.96 },
+  { year:2026, week:6, a:"Jess", scoreA:72.88, b:"Liz", scoreB:101.74 },
+  { year:2026, week:6, a:"Ryan", scoreA:100.76, b:"Jon", scoreB:55.46 },
+  { year:2026, week:6, a:"Tricia & Jeff", scoreA:73.98, b:"Jake", scoreB:71.00 },
+  { year:2026, week:6, a:"Ken & Larry", scoreA:109.30, b:"Danny", scoreB:93.84 },
+  { year:2026, week:6, a:"Darren", scoreA:95.20, b:"Kevin", scoreB:84.64 },
+  { year:2026, week:5, a:"Andrew", scoreA:101.50, b:"Mark", scoreB:79.30 },
+  { year:2026, week:5, a:"Team QCC", scoreA:112.84, b:"Jess", scoreB:134.76 },
+  { year:2026, week:5, a:"Jared", scoreA:94.26, b:"Ryan", scoreB:100.04 },
+  { year:2026, week:5, a:"Liz", scoreA:91.64, b:"Tricia & Jeff", scoreB:82.22 },
+  { year:2026, week:5, a:"Jon", scoreA:82.14, b:"Ken & Larry", scoreB:123.10 },
+  { year:2026, week:5, a:"Jake", scoreA:54.92, b:"Darren", scoreB:101.86 },
+  { year:2026, week:5, a:"Danny", scoreA:136.18, b:"Kevin", scoreB:78.96 },
+  { year:2026, week:4, a:"Jess", scoreA:77.80, b:"Andrew", scoreB:102.52 },
+  { year:2026, week:4, a:"Ryan", scoreA:109.58, b:"Mark", scoreB:90.58 },
+  { year:2026, week:4, a:"Tricia & Jeff", scoreA:115.88, b:"Team QCC", scoreB:112.10 },
+  { year:2026, week:4, a:"Ken & Larry", scoreA:91.32, b:"Jared", scoreB:98.02 },
+  { year:2026, week:4, a:"Darren", scoreA:136.66, b:"Liz", scoreB:114.08 },
+  { year:2026, week:4, a:"Kevin", scoreA:100.08, b:"Jon", scoreB:87.28 },
+  { year:2026, week:4, a:"Danny", scoreA:81.76, b:"Jake", scoreB:71.26 },
+  { year:2026, week:3, a:"Andrew", scoreA:106.58, b:"Ryan", scoreB:65.48 },
+  { year:2026, week:3, a:"Jess", scoreA:120.14, b:"Tricia & Jeff", scoreB:75.70 },
+  { year:2026, week:3, a:"Mark", scoreA:115.14, b:"Ken & Larry", scoreB:105.66 },
+  { year:2026, week:3, a:"Team QCC", scoreA:105.70, b:"Darren", scoreB:69.66 },
+  { year:2026, week:3, a:"Jared", scoreA:110.68, b:"Kevin", scoreB:107.18 },
+  { year:2026, week:3, a:"Liz", scoreA:53.08, b:"Danny", scoreB:111.64 },
+  { year:2026, week:3, a:"Jon", scoreA:66.62, b:"Jake", scoreB:66.84 },
+  { year:2026, week:2, a:"Tricia & Jeff", scoreA:94.98, b:"Andrew", scoreB:107.88 },
+  { year:2026, week:2, a:"Ken & Larry", scoreA:125.32, b:"Ryan", scoreB:86.72 },
+  { year:2026, week:2, a:"Darren", scoreA:125.18, b:"Jess", scoreB:115.68 },
+  { year:2026, week:2, a:"Kevin", scoreA:24.80, b:"Mark", scoreB:94.50 },
+  { year:2026, week:2, a:"Danny", scoreA:80.78, b:"Team QCC", scoreB:104.66 },
+  { year:2026, week:2, a:"Jake", scoreA:48.82, b:"Jared", scoreB:96.08 },
+  { year:2026, week:2, a:"Jon", scoreA:55.66, b:"Liz", scoreB:65.36 },
+  { year:2026, week:1, a:"Andrew", scoreA:82.06, b:"Ken & Larry", scoreB:107.06 },
+  { year:2026, week:1, a:"Tricia & Jeff", scoreA:107.70, b:"Darren", scoreB:84.02 },
+  { year:2026, week:1, a:"Ryan", scoreA:101.14, b:"Kevin", scoreB:123.70 },
+  { year:2026, week:1, a:"Jess", scoreA:112.06, b:"Danny", scoreB:86.76 },
+  { year:2026, week:1, a:"Mark", scoreA:81.76, b:"Jake", scoreB:86.86 },
+  { year:2026, week:1, a:"Team QCC", scoreA:92.10, b:"Jon", scoreB:90.92 },
+  { year:2026, week:1, a:"Jared", scoreA:125.60, b:"Liz", scoreB:109.80 },
   // Weeks 1-14 of each season, from the ESPN league JSON. Postseason and
   // consolation games are excluded — the bracket data covers those.
   { year:2025, week:1, a:"Ken & Larry", scoreA:106.16, b:"Andrew", scoreB:97.82 },
@@ -2583,16 +2654,23 @@ function postDateLabel(post){
 // A line beginning "## " becomes an entry header. A leading "1." is split out and
 // styled as a rank; anything after a "|" becomes a small meta line beneath the name.
 function renderHeadings(escaped){
-  return escaped.replace(/^## (.+)$/gm, (_, text) => {
+  return escaped.replace(/^## (.+)$\n?/gm, (_, text) => {
     const bar = text.indexOf('|');
     const meta = bar >= 0 ? text.slice(bar + 1).trim() : '';
     const head = (bar >= 0 ? text.slice(0, bar) : text).trim();
     const m = head.match(/^(\d+)\.\s+(.*)$/);
+    const label = m ? m[2] : head;
+    const paren = label.match(/^([^()]+?)\s*\((.*)\)\s*$/);   // outer parens only, so team names may contain their own
+    const nameHTML = paren
+      ? `<span class="post-h-name">${paren[1]}</span><span class="post-h-team">(${paren[2]})</span>`
+      : `<span class="post-h-name">${label}</span>`;
     const top = m
-      ? `<span class="post-h-rank">${m[1]}</span><span class="post-h-name">${m[2]}</span>`
-      : `<span class="post-h-name">${head}</span>`;
+      ? `<span class="post-h-rank">${m[1]}</span>${nameHTML}`
+      : nameHTML;
+    const metaHTML = meta.replace(/([▲▼])\s*(\d+)/g,
+      (_m, arrow, n) => `<span class="mv ${arrow === '▲' ? 'up' : 'down'}">${arrow} ${n}</span>`);
     return `<div class="post-h"><div class="post-h-top">${top}</div>` +
-           (meta ? `<div class="post-h-meta">${meta}</div>` : '') + `</div>`;
+           (meta ? `<div class="post-h-meta">${metaHTML}</div>` : '') + `</div>\n`;
   });
 }
 
@@ -2670,6 +2748,33 @@ function renderLineupBlocks(escaped){
   });
 }
 
+// Splits an already-rendered body into blocks: the "Label: value" lines of a
+// power-rankings entry become a compact two-column grid, and any other prose
+// becomes a blurb paragraph. Lines that are already markup pass through.
+const STAT_LINE = /^(Result|Post-Draft Ranking|Record|Week\s*\d+\s*Points|Total Points|Points|Top Scorer|Record after|Streak):\s*(.*)$/;
+
+function renderBlocks(html){
+  const out = [];
+  let stats = [];
+  const flush = () => {
+    if(!stats.length) return;
+    out.push('<div class="post-stats">' + stats.map(([k, v]) =>
+      `<span class="stat-k">${k}</span><span class="stat-v">${v}</span>`).join('') + '</div>');
+    stats = [];
+  };
+  html.split('\n').forEach(raw => {
+    const line = raw.trim();
+    if(!line){ flush(); return; }
+    if(line.startsWith('<')){ flush(); out.push(line); return; }
+    const m = line.match(STAT_LINE);
+    if(m){ stats.push([m[1], m[2]]); return; }
+    flush();
+    out.push(`<p class="post-blurb">${line}</p>`);
+  });
+  flush();
+  return out.join('');
+}
+
 // URL-safe id for a post, used for #blog/<slug> deep links.
 function postSlug(p){
   return String(p.title || 'post').toLowerCase()
@@ -2709,7 +2814,7 @@ function renderPosts(posts){
   postsList.innerHTML = posts.map((p, i) => {
     const escaped = escapeHTML(p.body || '');
     const isLong = escaped.length > 380;
-    const body = renderLineupBlocks(renderRosterBlocks(renderHeadings(escaped)));
+    const body = renderBlocks(renderLineupBlocks(renderRosterBlocks(renderHeadings(escaped))));
     const slug = postSlug(p);
     return `
     <div class="post" id="post-${slug}" data-slug="${slug}">
